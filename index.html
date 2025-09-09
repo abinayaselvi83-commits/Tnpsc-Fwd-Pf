@@ -1,0 +1,181 @@
+</head>  
+
+    <body>  
+
+        <header>  
+
+            <h1>🌟 Mini App Collection Portfolio</h1>  
+
+            <p>Made with Python, HTML & CSS</p>  
+
+        </header>  
+
+        <main class="grid">  
+
+            <div class="card">  
+
+                <h2>🧮 Calculator</h2>  
+
+                <p>Do simple calculations.</p>  
+
+                <a href="/calculator">Open</a>  
+
+            </div>  
+
+            <div class="card">  
+
+                <h2>📝 To-Do List</h2>  
+
+                <p>Manage your daily tasks.</p>  
+
+                <a href="/todo">Open</a>  
+
+            </div>  
+
+        </main>  
+
+    </body>  
+
+    </html>  
+
+    """  Calculator App
+
+@app.route("/calculator")
+
+def calculator():
+
+return """
+
+<html>
+
+<head>
+
+<title>Calculator</title>
+
+<style>
+
+body {font-family: Arial; text-align: center; background: #f4f4f4;}
+
+input {width: 200px; height: 40px; font-size: 18px; margin: 10px;}
+
+button {padding: 10px; margin: 5px; font-size: 16px;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧮 Calculator</h1>
+
+<input type="text" id="display" readonly>
+
+<div>
+
+<button onclick="clearDisplay()">C</button>
+
+<button onclick="append('1')">1</button>
+
+<button onclick="append('2')">2</button>
+
+<button onclick="append('+')">+</button><br>
+
+<button onclick="append('3')">3</button>
+
+<button onclick="append('4')">4</button>
+
+<button onclick="append('-')">-</button>
+
+<button onclick="calculate()">=</button>
+
+</div>
+
+<script>
+
+function append(val) { document.getElementById("display").value += val; }
+
+function clearDisplay() { document.getElementById("display").value = ""; }
+
+function calculate() {
+
+try { document.getElementById("display").value = eval(document.getElementById("display").value); }
+
+catch { alert("Error"); }
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+"""
+
+To-Do List App
+
+@app.route("/todo")
+
+def todo():
+
+return """
+
+<html>
+
+<head>
+
+<title>To-Do List</title>
+
+<style>
+
+body {font-family: Arial; text-align: center; background: #f4f4f4;}
+
+input {padding: 10px; width: 200px;}
+
+button {padding: 10px;}
+
+ul {list-style: none; padding: 0;}
+
+li {background: #fff; margin: 5px; padding: 10px; border-radius: 6px;
+
+box-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📝 To-Do List</h1>
+
+<input type="text" id="taskInput" placeholder="Enter a task">
+
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+
+function addTask() {
+
+let text = document.getElementById("taskInput").value;
+
+if (text === "") return;
+
+let li = document.createElement("li");
+
+li.textContent = text;
+
+li.onclick = function () { this.remove(); };
+
+document.getElementById("taskList").appendChild(li);
+
+document.getElementById("taskInput").value = "";
+
+}
+
+</script>
+
+</body>
+
+</html>
